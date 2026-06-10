@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mis recuerdos más bonitos</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Botón para controlar la música de fondo -->
+  <button id="music-button">♪ Música triste</button>
+  <!-- Audio de fondo: pista instrumental con ambiente melancólico -->
+  <audio id="bg-music" src="assets/musica_triste.wav" loop preload="auto"></audio>
+
+  <div class="content">
+    <h1>Mis recuerdos más bonitos</h1>
+    <h2>Joselin Maximiliano Geronimo</h2>
+    <!-- Foto central que preside la galaxia -->
+    <div class="central-photo">
+      <img
+        src="assets/fotos/4c77fd3b-8943-4881-9a6e-7e25bc0eb367.png"
+        alt="foto principal"
+      />
+    </div>
+    <!-- Galería animada de fotos y capas de la galaxia -->
+    <div id="gallery" class="gallery">
+      <!-- Capas giratorias que simulan brazos de la galaxia -->
+      <div id="galaxy-layers">
+        <div class="galaxy-layer layer1"></div>
+        <div class="galaxy-layer layer2"></div>
+      </div>
+      <!-- Contenedor de estrellas parpadeantes -->
+      <div id="star-container"></div>
+    </div>
+    <!-- Frase final emotiva -->
+    <div id="final-phrase">Mi recuerdo más bonito</div>
+  </div>
+
+  <script src="js/photos.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

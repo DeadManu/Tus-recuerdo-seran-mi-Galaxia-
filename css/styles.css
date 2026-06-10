@@ -1,0 +1,181 @@
+/* Estilos generales */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+  /* Fondo de galaxia con degradado oscuro */
+  /* Fondo degradado con tonos azulados y púrpuras para simular una galaxia */
+  background: radial-gradient(ellipse at bottom, #253468 0%, #0a0c23 70%, #01021a 100%);
+  color: #fff;
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* Capas de la galaxia: brazos giratorios de colores */
+#galaxy-layers {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.galaxy-layer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 50% 50%;
+  mix-blend-mode: screen;
+  opacity: 0.6;
+}
+
+.layer1 {
+  width: 500px;
+  height: 500px;
+  /* Dos gradientes radiales superpuestos para dar profundidad */
+  background:
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 60%),
+    radial-gradient(circle at center, rgba(153, 102, 255, 0.5) 0%, rgba(255, 255, 255, 0) 70%);
+  animation: spin1 120s linear infinite;
+}
+
+.layer2 {
+  width: 700px;
+  height: 700px;
+  background:
+    radial-gradient(circle at center, rgba(0, 135, 255, 0.4) 0%, rgba(255, 255, 255, 0) 60%),
+    radial-gradient(circle at center, rgba(255, 0, 128, 0.3) 0%, rgba(255, 255, 255, 0) 70%);
+  animation: spin2 180s linear infinite;
+}
+
+@keyframes spin1 {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes spin2 {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(-360deg);
+  }
+}
+
+/* Contenedor de estrellas */
+#star-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Estrellas individuales */
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 4px 2px rgba(255, 255, 255, 0.6);
+  animation: twinkle 2s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* Ajustar z-index de la galería de fotos para que queden por delante de las capas */
+.gallery {
+  z-index: 2;
+}
+
+.gallery-photo {
+  /* elevar las fotos sobre las capas y las estrellas */
+  z-index: 3;
+}
+
+/* Botón para reproducir/pausar la música */
+#music-button {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  border: 1px solid #fff;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.content {
+  text-align: center;
+  padding-top: 60px;
+  position: relative;
+  z-index: 10;
+}
+
+.central-photo img {
+  width: 200px;
+  height: auto;
+  border-radius: 10px;
+  border: 3px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.7);
+  margin: 20px 0;
+}
+
+#final-phrase {
+  font-size: 1.6em;
+  margin-top: 40px;
+  font-style: italic;
+  color: #f5d6e0;
+}
+
+/* Contenedor de la galería que ocupa toda la pantalla */
+.gallery {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Fotos voladoras */
+.gallery-photo {
+  position: absolute;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  opacity: 0.9;
+}
+
+/* Animación para que las fotos caigan desde arriba */
+@keyframes fall {
+  from {
+    transform: translateY(-150%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(120%);
+    opacity: 1;
+  }
+}
